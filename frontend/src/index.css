@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-950: #052e1f;
+  --color-brand-900: #063b27;
+  --color-brand-700: #0d6443;
+  --color-mint-500: #10b981;
+  --color-mint-400: #34d399;
+  --color-mint-100: #d1fae5;
+
+  --color-canvas-50: #f6f9f7;
+  --color-border-200: #e2ebe6;
+  --color-ink-900: #0f172a;
+  --color-ink-500: #5b6b65;
+
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-canvas-50 text-ink-900 font-sans antialiased selection:bg-mint-100 selection:text-brand-950;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+  }
+}
+
+/* Custom Ambient Gradient & Glass Utilities */
+.reloop-hero-gradient {
+  background:
+    radial-gradient(circle at 20% 18%, rgba(52, 211, 153, 0.28) 0%, transparent 45%),
+    radial-gradient(circle at 82% 84%, rgba(16, 185, 129, 0.22) 0%, transparent 42%),
+    linear-gradient(145deg, #052e1f 0%, #063b27 48%, #0a5238 100%);
+}
+
+.reloop-card {
+  background: #ffffff;
+  border: 1px solid #e2ebe6;
+  box-shadow: 0 8px 28px -12px rgba(6, 59, 39, 0.08);
+}
+
+.shimmer {
+  background: linear-gradient(90deg, #eef3f0 25%, #f8fbf9 50%, #eef3f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
